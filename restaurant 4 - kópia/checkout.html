@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Checkout – Mitgliedschaft</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --accent:#ff6b6b;
+  --accent-dark:#e45454;
+  --bg:#f5f5f7;
+  --card-bg:#ffffff;
+}
+*{box-sizing:border-box;}
+body{opacity:0;transition:opacity .4s ease;font-family:-apple-system,BlinkMacSystemFont,sans-serif;margin:0;background:var(--bg);color:#111;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:rgba(255,255,255,0.9);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;}
+nav .brand{font-weight:700;cursor:pointer;}
+nav a{margin-left:20px;text-decoration:none;color:#111;font-weight:500;}
+.hamburger{display:none;cursor:pointer;font-size:24px;}
+#mobileMenu{position:fixed;top:0;right:0;width:70%;height:100%;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);transform:translateX(100%);transition:transform .4s ease;padding:40px;z-index:999;}
+#mobileMenu.open{transform:translateX(0);}
+#mobileMenu a{display:block;margin:16px 0;font-size:20px;text-decoration:none;color:#111;}
+@media(max-width:800px){nav .links{display:none;}.hamburger{display:block;}}
+.fade{opacity:0;transform:translateY(20px);transition:all .6s ease;}
+.fade.visible{opacity:1;transform:translateY(0);}
+.main{padding:60px 10vw;max-width:600px;margin:auto;}
+.card{
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.06);
+}
+label{display:block;margin:12px 0 4px;font-size:14px;}
+select{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+button{
+  width:100%;
+  margin-top:18px;
+  padding:12px 16px;
+  border:none;
+  border-radius:999px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+}
+button:hover{background:var(--accent-dark);}
+.code-box{
+  margin-top:20px;
+  padding:16px;
+  border-radius:14px;
+  background:#f0f0f3;
+  font-family:Menlo,monospace;
+  text-align:center;
+}
+.code-label{font-size:13px;color:#777;margin-bottom:6px;}
+.code-value{font-size:18px;}
+.small{font-size:13px;color:#777;margin-top:8px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand" onclick="window.location='index.html'">Fitness Restaurant</div>
+  <div class="links">
+    <a href="speisekarte.html">Speisekarte</a>
+    <a href="mitgliedschaft.html">Mitgliedschaft</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+<div id="mobileMenu">
+  <a href="index.html">Fitness Restaurant</a>
+  <a href="speisekarte.html">Speisekarte</a>
+  <a href="mitgliedschaft.html">Mitgliedschaft</a>
+</div>
+
+<main class="main fade">
+  <div class="card fade">
+    <h1>Checkout</h1>
+    <p>Schließe deine Mitgliedschaft ab und erhalte einen Bestätigungscode.</p>
+
+    <label>Mitgliedschaft</label>
+    <select id="product">
+      <option>Basic Mitgliedschaft – 29 € / Monat</option>
+      <option>Performance Mitgliedschaft – 49 € / Monat</option>
+      <option>Elite Mitgliedschaft – 89 € / Monat</option>
+    </select>
+
+    <label>Zahlungsmethode</label>
+    <select id="method">
+      <option>Karte</option>
+      <option>Banküberweisung</option>
+    </select>
+
+    <button onclick="pay()">Zahlen</button>
+
+    <div id="codeBox" class="code-box" style="display:none;">
+      <div class="code-label">Dein Bestätigungscode</div>
+      <div id="codeValue" class="code-value"></div>
+      <button style="margin-top:10px;" onclick="copyCode()">Code kopieren</button>
+      <div class="small">Bitte bewahre diesen Code für deine Bestätigung auf.</div>
+    </div>
+  </div>
+</main>
+
+<script>
+window.addEventListener("load",()=>{
+  document.body.style.opacity=1;
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("visible");});
+  },{threshold:0.1});
+  document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+});
+document.querySelectorAll("a").forEach(a=>{
+  a.addEventListener("click",e=>{
+    if(a.href.includes("#"))return;
+    e.preventDefault();
+    document.body.style.opacity=0;
+    setTimeout(()=>{window.location=a.href;},250);
+  });
+});
+function toggleMenu(){document.getElementById("mobileMenu").classList.toggle("open");}
+
+// FRX Code Generator (3 Blöcke, immer FRX)
+function randomBlock(len){
+  const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let out="";for(let i=0;i<len;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function generateCode(){
+  const b1=randomBlock(4);
+  const b2=randomBlock(2);
+  return "FRX-"+b1+"-"+b2;
+}
+function pay(){
+  const code=generateCode();
+  document.getElementById("codeValue").textContent=code;
+  document.getElementById("codeBox").style.display="block";
+}
+function copyCode(){
+  const c=document.getElementById("codeValue").textContent;
+  if(!c)return;
+  navigator.clipboard.writeText(c);
+  alert("Code kopiert: "+c);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Speisekarte – Fitness Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --accent:#ff6b6b;
+  --bg:#f5f5f7;
+  --card-bg:#ffffff;
+}
+*{box-sizing:border-box;}
+body{opacity:0;transition:opacity .4s ease;font-family:-apple-system,BlinkMacSystemFont,sans-serif;margin:0;background:var(--bg);color:#111;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:rgba(255,255,255,0.9);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;}
+nav .brand{font-weight:700;cursor:pointer;}
+nav a{margin-left:20px;text-decoration:none;color:#111;font-weight:500;}
+.hamburger{display:none;cursor:pointer;font-size:24px;}
+#mobileMenu{position:fixed;top:0;right:0;width:70%;height:100%;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);transform:translateX(100%);transition:transform .4s ease;padding:40px;z-index:999;}
+#mobileMenu.open{transform:translateX(0);}
+#mobileMenu a{display:block;margin:16px 0;font-size:20px;text-decoration:none;color:#111;}
+@media(max-width:800px){nav .links{display:none;}.hamburger{display:block;}}
+.fade{opacity:0;transform:translateY(20px);transition:all .6s ease;}
+.fade.visible{opacity:1;transform:translateY(0);}
+.main{padding:60px 10vw;}
+.main h1{margin-bottom:8px;}
+.main p{color:#555;margin-top:0;}
+.section-title{margin-top:40px;margin-bottom:16px;font-size:22px;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.card{
+  background:var(--card-bg);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.06);
+}
+.card-img{
+  width:100%;
+  height:180px;
+  border-radius:14px;
+  background:#ddd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+  font-size:14px;
+  margin-bottom:14px;
+}
+.card h3{margin:0 0 6px;}
+.card p{margin:0 0 10px;color:#555;}
+.card ul{margin:0 0 8px 18px;padding:0;color:#555;font-size:14px;}
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  background:rgba(255,107,107,0.1);
+  color:var(--accent);
+  margin-bottom:6px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand" onclick="window.location='index.html'">Fitness Restaurant</div>
+  <div class="links">
+    <a href="speisekarte.html">Speisekarte</a>
+    <a href="mitgliedschaft.html">Mitgliedschaft</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+<div id="mobileMenu">
+  <a href="index.html">Fitness Restaurant</a>
+  <a href="speisekarte.html">Speisekarte</a>
+  <a href="mitgliedschaft.html">Mitgliedschaft</a>
+</div>
+
+<main class="main fade">
+  <h1>Speisekarte</h1>
+  <p>Ausgewählte Gerichte und Smoothies für deine Fitness‑Ziele.</p>
+
+  <h2 class="section-title">Gerichte</h2>
+  <div class="grid fade">
+    <div class="card fade">
+      <div class="card-img">
+      	<img src="lean-chicken.jpg" alt="Lean Chicken" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      <span class="badge">High Protein</span>
+      <h3>Lean Chicken</h3>
+      <p>Proteinreiches Hähnchen mit Gemüse und Vollkornbeilage.</p>
+      <h4>Zutaten</h4>
+      <ul>
+        <li>Hähnchenbrust</li>
+        <li>Gemüse‑Mix</li>
+        <li>Vollkornreis</li>
+      </ul>
+      <h4>Nährwerte (ca.)</h4>
+      <ul>
+        <li>Kalorien: 520</li>
+        <li>Protein: 45 g</li>
+        <li>Kohlenhydrate: 40 g</li>
+        <li>Fett: 12 g</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <div class="card-img">
+	<img src="vegan-bowl.jpg" alt="Vegan Bowl" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      <span class="badge">Vegan</span>
+      <h3>Vegan Power Bowl</h3>
+      <p>Pflanzliche Power mit Hülsenfrüchten, Gemüse und Vollkorn.</p>
+      <h4>Zutaten</h4>
+      <ul>
+        <li>Kichererbsen</li>
+        <li>Gemüse‑Mix</li>
+        <li>Quinoa</li>
+      </ul>
+      <h4>Nährwerte (ca.)</h4>
+      <ul>
+        <li>Kalorien: 480</li>
+        <li>Protein: 25 g</li>
+        <li>Kohlenhydrate: 55 g</li>
+        <li>Fett: 14 g</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <div class="card-img">
+  	<img src="salmon.jpg" alt="Salmon Plate" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      <span class="badge">Omega‑3</span>
+      <h3>Salmon Performance Plate</h3>
+      <p>Lachs mit komplexen Kohlenhydraten und gesunden Fetten.</p>
+      <h4>Zutaten</h4>
+      <ul>
+        <li>Lachsfilet</li>
+        <li>Süßkartoffeln</li>
+        <li>Grünes Gemüse</li>
+      </ul>
+      <h4>Nährwerte (ca.)</h4>
+      <ul>
+        <li>Kalorien: 560</li>
+        <li>Protein: 40 g</li>
+        <li>Kohlenhydrate: 45 g</li>
+        <li>Fett: 20 g</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">Smoothies</h2>
+  <div class="grid fade">
+    <div class="card fade">
+      <div class="card-img">
+  	<img src="smoothie1.jpg" alt="Strawberry Boost" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      <span class="badge">Strawberry Boost</span>
+      <h3>Strawberry Boost</h3>
+      <p>Fruchtiger Erdbeer‑Smoothie mit leichter Süße.</p>
+      <h4>Zutaten</h4>
+      <ul>
+        <li>Erdbeeren</li>
+        <li>Banane</li>
+        <li>Haferdrink</li>
+      </ul>
+      <h4>Nährwerte (ca.)</h4>
+      <ul>
+        <li>Kalorien: 220</li>
+        <li>Protein: 6 g</li>
+        <li>Kohlenhydrate: 40 g</li>
+        <li>Fett: 3 g</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <div class="card-img">
+  	<img src="smoothie2.jpg" alt="Mango Energy" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      <span class="badge">Mango Energy</span>
+      <h3>Mango Energy</h3>
+      <p>Cremiger Mango‑Smoothie für schnelle Energie.</p>
+      <h4>Zutaten</h4>
+      <ul>
+        <li>Mango</li>
+        <li>Ananas</li>
+        <li>Kokoswasser</li>
+      </ul>
+      <h4>Nährwerte (ca.)</h4>
+      <ul>
+        <li>Kalorien: 240</li>
+        <li>Protein: 4 g</li>
+        <li>Kohlenhydrate: 48 g</li>
+        <li>Fett: 2 g</li>
+      </ul>
+    </div>
+
+    <div class="card fade">
+      <div class="card-img">
+  	<img src="smoothie3.jpg" alt="Green Detox" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      <span class="badge">Green Detox</span>
+      <h3>Green Detox</h3>
+      <p>Frischer grüner Smoothie mit viel Mikronährstoffen.</p>
+      <h4>Zutaten</h4>
+      <ul>
+        <li>Spinat</li>
+        <li>Apfel</li>
+        <li>Avocado</li>
+        <li>Mango</li>
+      </ul>
+      <h4>Nährwerte (ca.)</h4>
+      <ul>
+        <li>Kalorien: 180</li>
+        <li>Protein: 5 g</li>
+        <li>Kohlenhydrate: 32 g</li>
+        <li>Fett: 2 g</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<script>
+window.addEventListener("load",()=>{
+  document.body.style.opacity=1;
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(en=>{if(en.isIntersecting)en.target.classList.add("visible");});
+  },{threshold:0.1});
+  document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+});
+document.querySelectorAll("a").forEach(a=>{
+  a.addEventListener("click",e=>{
+    if(a.href.includes("#"))return;
+    e.preventDefault();
+    document.body.style.opacity=0;
+    setTimeout(()=>{window.location=a.href;},250);
+  });
+});
+function toggleMenu(){document.getElementById("mobileMenu").classList.toggle("open");}
+</script>
+
+</body>
+</html>
